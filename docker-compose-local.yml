@@ -1,0 +1,11 @@
+services:
+  finance-nats:
+    image: nats:latest
+    ports:
+      - 4222:4222
+    networks:
+      - finance-network
+
+networks:
+  finance-network:
+    driver: bridge
