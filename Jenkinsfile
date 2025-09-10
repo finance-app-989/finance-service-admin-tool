@@ -13,6 +13,26 @@ pipeline {
     }
     
     stages {
+        stage('Generate .env') {
+            steps {
+                script {
+                    sh '''
+                        echo "📝 Creating .env file..."
+                        cat > .env <<EOF
+PORT=${PORT}
+NATS_URL=${NATS_URL}
+
+
+REDIS_HOST=${REDIS_HOST}
+REDIS_PORT=${REDIS_PORT}
+REDIS_PASSWORD=${REDIS_PASSWORD}
+REDIS_DB=${REDIS_DB}
+EOF
+                        echo "✅ .env file created"
+                    '''
+                }
+            }
+        }
         stage('Build Docker Image') {
             steps {
                 script {
