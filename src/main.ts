@@ -5,9 +5,9 @@ import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-
-  app.enableCors({
+  const app = await NestFactory.create(AppModule); // Create the NestJS application instance
+  console.log(`🚀 Application is starting...`);
+  app.enableCors({ 
     origin: true,
     credentials: true,
   });
