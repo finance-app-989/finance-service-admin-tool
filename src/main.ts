@@ -6,8 +6,8 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule); // Create the NestJS application instance
-
-  app.enableCors({
+  console.log(`🚀 Application is starting...`);
+  app.enableCors({ 
     origin: true,
     credentials: true,
   });
